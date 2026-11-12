@@ -9,6 +9,8 @@
 
 Domain data server for AI assistants. DomainKits MCP connects Claude, GPT, Gemini, and other AI assistants to live domain registration, DNS, availability, trend, and market data through the [Model Context Protocol](https://modelcontextprotocol.io/).
 
+[![Feed Your AI Domain Data with DomainKits MCP](https://img.youtube.com/vi/zHJOUzDx6eM/maxresdefault.jpg)](https://www.youtube.com/watch?v=zHJOUzDx6eM)
+
 This is the official MCP server for the DomainKits API, published and maintained by the DomainKits team. DomainKits is built and operated by Lyalpha GmbH, with domain data and infrastructure provided by [ABTdomain](https://abtdomain.com), our domain intelligence and data aggregation platform. This repository is hosted under the ABTdomain GitHub organisation. Learn more about the relationship at [domainkits.com/about](https://domainkits.com/about).
 
 MCP is the **data layer**. For domain industry workflows (naming consultation, brand protection, domain analysis, valuation, keyword intelligence, and more), see [DomainKits Skills](https://github.com/ABTdomain/domainkits-skills), an open-source collection of workflow prompts that any AI assistant can use on top of this data.
