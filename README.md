@@ -7,158 +7,122 @@
 
 # DomainKits MCP
 
-Domain data server for AI assistants. DomainKits MCP connects Claude, GPT, Gemini, and other AI assistants to live domain registration, DNS, availability, trend, and market data through the [Model Context Protocol](https://modelcontextprotocol.io/).
+Hosted MCP server for domain data. It connects Claude, ChatGPT, Gemini, Cursor and other MCP clients to the [DomainKits](https://domainkits.com) domain data API over HTTP, without an install step.
 
-This is the official MCP server for the DomainKits API, published and maintained by the DomainKits team. DomainKits is built and operated by Lyalpha GmbH, with domain data and infrastructure provided by [ABTdomain](https://abtdomain.com), our domain intelligence and data aggregation platform. This repository is hosted under the ABTdomain GitHub organisation. Learn more about the relationship at [domainkits.com/about](https://domainkits.com/about).
+## What it does
 
-MCP is the **data layer**. For domain industry workflows (naming consultation, brand protection, domain analysis, valuation, keyword intelligence, and more), see [DomainKits Skills](https://github.com/ABTdomain/domainkits-skills), an open-source collection of workflow prompts that any AI assistant can use on top of this data.
+It gives your most advanced AI better domain data, so it can research domains in depth. Your AI can analyze one domain, or a group of domains, from several technical angles:
+
+- **Lifecycle**: [newly registered domains](https://github.com/ABTdomain/newly-registered-domains), [expired domains](https://github.com/ABTdomain/expired-domains), and deleted, aged, active and for-sale domains
+- **Registration**: WHOIS data, the registrar, and what each EPP status code means
+- **DNS and hosting**: DNS records, the network behind an IP, and other domains on the same nameserver
+- **Footprint**: the same name across TLDs, and typosquat variants around a brand
+- **Backlinks**: backlink profile and spam score
+- **Price**: availability, registration price, and aftermarket listing and price
+- **Keywords and trends**: search volume for a keyword, and keyword and TLD registration trends
+- **Changes**: monitoring of WHOIS, DNS and page content
+
+▶ [See how it is used](#use-it-for)
 
 ## Tools
 
-### Search
-| Tool | Description |
-|------|-------------|
-| `nrds` | Newly registered domains by keyword, or browse a gTLD |
-| `aged` | Established domains with registration history by keyword, or browse a gTLD |
-| `expired` | Domains entering the deletion cycle by keyword, or browse a gTLD |
-| `deleted` | Just-dropped domains available for standard registration |
-| `active` | Live registered domains |
-| `market` | Domains carrying marketplace listing data by keyword, or browse a gTLD |
-| `ns_reverse` | Reverse lookup by nameserver |
-| `unregistered_short_domains` | Unregistered short domains (3-4 letter, pattern-based) |
-| `domain_changes` | Registration and status changes to premium .com names over the last 7 days |
-| `typosquat` | Typosquat scanner (dnstwist-style permutations) with live registration verification |
-
-### Lookup
-| Tool | Description |
-|------|-------------|
-| `dns` | DNS records (A, AAAA, MX, NS, TXT, SOA) |
-| `whois` | WHOIS/RDAP registration data (registrar, dates, status, nameservers) |
-| `available` | Single-domain availability with pricing |
+| Tool | What it does |
+|---|---|
+| `nrds` | Search newly registered domains, or browse one TLD |
+| `expired` | Search domains in the deletion cycle: expired, in redemption, or pending delete |
+| `deleted` | Search dropped domains, as of the latest data update (confirm availability before registering) |
+| `aged` | Search registered domains with a long history |
+| `active` | Search currently registered gTLD domains |
+| `market` | Search registered domains carrying marketplace listing data |
+| `available` | Confirm one domain's registrability and price |
+| `bulk_available` | Registration status for a batch of domains in one call |
+| `bulk_tld` | How many TLDs each keyword in a batch is registered in (counts) |
+| `tld_check` | Check how a prefix is registered across the core TLDs |
+| `whois` | WHOIS/RDAP registration data: registrar, dates, status, nameservers |
+| `dns` | Resolve a domain's DNS records |
+| `ns_reverse` | List the gTLD domains hosted on one nameserver |
+| `domain_changes` | Recent registration and status changes to premium .com names |
 | `ip_lookup` | Resolve an IP or hostname to its network operator and approximate location |
 | `registrar` | Look up ICANN-accredited registrars by name, alias or IANA ID |
 | `epp_status` | Explain a domain EPP status code and what the holder can do about it |
-| `tld_check` | Prefix registration status across core TLDs, with aggregate counts |
-| `keyword_data` | Keyword data (search volume, CPC, competition) |
-| `price` | Standard registration and renewal prices by TLD |
-| `market_price` | Secondary market listing prices |
-| `backlink_summary` | SEO backlink profile |
+| `market_price` | Aftermarket listing status and price for a domain |
+| `price` | Standard registration and renewal price for a TLD |
+| `keyword_data` | Search volume, CPC and competition for a keyword |
+| `keywords_trends` | Keyword registration boards: hot, emerging and prefix activity |
+| `tld_rank` | Rank TLDs by registration volume over a chosen period |
+| `tld_trends` | Registration trend data for one TLD, or a comparison of several |
+| `backlink_summary` | A domain's backlink profile and spam score |
+| `unregistered_short_domains` | Unregistered short names in .ai and a few other TLDs, by letter pattern |
+| `typosquat` | Generate typosquat variants of a domain and check which are registered |
+| `usage` | Your account's current usage |
+| `monitor` | Manage domain monitoring tasks across WHOIS, DNS and page content |
+| `preferences` | Manage saved preferences and the memory switch |
+| `strategy` | Store your own strategy text and its run results |
 
-### Trends
-| Tool | Description |
-|------|-------------|
-| `keywords_trends` | Hot, emerging, and prefix keywords in domain registrations |
-| `tld_trends` | Historical registration trends by TLD |
-| `tld_rank` | TLD rankings by registration volume |
-
-### Bulk
-| Tool | Description |
-|------|-------------|
-| `bulk_tld` | How many TLDs each of up to 50 keywords is registered in (counts only) |
-| `bulk_available` | Batch availability check (up to 50 domains) |
-
-### Stateful (memory-backed)
-| Tool | Action | Description |
-|------|--------|-------------|
-| `preferences` | `get` | Check memory status and saved preferences |
-| `preferences` | `set` | Save preferences (TLDs, budget, style, industry) |
-| `preferences` | `delete` | Delete all stored data (GDPR Article 17) |
-| `monitor` | `get` | Retrieve and check all monitored domains |
-| `monitor` | `set` | Create a monitoring task (WHOIS, DNS, page changes) |
-| `monitor` | `update` | Save check results for a monitor |
-| `monitor` | `delete` | Remove a monitoring task |
-| `monitor` | `history` | Change history for monitored domains (filter by domain, up to 365 days) |
-| `strategy` | `get` | Retrieve saved strategies with run status |
-| `strategy` | `set` | Store user-authored strategy text |
-| `strategy` | `update` | Save strategy execution results |
-| `strategy` | `delete` | Remove a strategy |
-| `usage` | | Current tier, per-group usage, and remaining quota |
-
-Stateful data is server-side and cross-platform: preferences, monitors, and strategies persist across Claude, Gemini, Cursor, and any other MCP client under the same account. All data encrypted at rest (AES-256-GCM) in isolated per-user directories.
-
----
+Your MCP client reads the current tool list from the endpoint. The same list is on [domainkits.com/mcp](https://domainkits.com/mcp#tools).
 
 ## Quick Start
 
-- Endpoint: `https://api.domainkits.com/v1/mcp` (optional header `X-API-Key` for account limits)
+- Endpoint: `https://api.domainkits.com/v1/mcp` (optional header `X-API-Key` with your API key)
 - Claude Code: `claude mcp add --transport http domainkits https://api.domainkits.com/v1/mcp`
 - Setup for Claude.ai, Claude Desktop, Gemini CLI, Cursor: [domainkits.com/mcp](https://domainkits.com/mcp)
 
----
+The same key works for this MCP server, the REST API and the n8n node.
 
-## Skills
-
-DomainKits MCP serves raw data. [DomainKits Skills](https://github.com/ABTdomain/domainkits-skills) are open-source workflow prompts that teach AI assistants how to use that data for domain industry tasks:
-
-- **Brand Protection** -- scan typosquats and lookalike registrations around a brand, evaluated per domain on registration facts
-- **Domain Analyze** -- registration, DNS, website, backlink, cross-TLD and market evidence for one domain
-- **Domain CMA Valuation** -- comparative market analysis against current for-sale listings
-- **Domain Generator** -- creative domain name generation with validation
-- **Domain Market Beat** -- time-bounded domain market briefing with source tiers and explicit inference limits
-- **Domain Name Advisor** -- naming consultation with availability checking
-- **Keyword Intel** -- keyword-level supply, demand, and concentration analysis
-- **Keyword Trend Hunter** -- spot trending keywords and validate them against new registration cohorts
-
-Skills work with any agent that supports the Agent Skills open standard. Add them alongside this server and the AI assistant gains both raw data access and structured workflows.
-
----
-
-## Access
-
-Works without an API key on a guest quota. A free account raises it; paid tiers raise it further and unlock the full filter set and deeper paging. Current per-tier limits are listed at [domainkits.com/pricing](https://domainkits.com/pricing); the `usage` tool reports the live quota for your own account.
-
-Register free at [domainkits.com](https://domainkits.com/register). [View pricing](https://domainkits.com/pricing).
-
----
-
-## Examples
-
-**Search and discovery**
-- "Find domains with 'solar' registered in the last 7 days"
-- "What has been registered in the last few hours with 'agent' in the name?"
-- "What .com domains are expiring this week?"
-- "Show me trending keywords in .com registrations"
-- "What short domains changed nameservers this week?"
-
-**Lookup**
-- "Check DNS and WHOIS for example.com"
-- "Is mybrand.ai available? What does it cost?"
-- "What domains are on ns1.example.com?"
-
-**Trends**
-- "What are the hottest keywords in domain registrations right now?"
-- "Compare .com vs .net registration trends over 90 days"
-
-**Monitoring** (requires memory)
-- "Monitor example.com for WHOIS and DNS changes"
-- "Save a strategy: find dropping 4-letter .com domains daily"
-
----
+Sign up at [domainkits.com](https://domainkits.com/register) to get a key and use it for free. Paid plans give you more.
 
 ## Privacy
 
-- No tool returns domain registrant personal data. `registrar` returns ICANN-published registrar business contacts.
-- Memory is off by default and requires explicit consent
-- All stored data is encrypted at rest (AES-256-GCM)
-- Isolated per-user directories
-- Full data deletion via `preferences` with `action: delete` (GDPR Article 17)
+Search and lookup tools are stateless: your queries are not retained. Three tools do store data across sessions, by design:
+
+| Tool | What it stores |
+|---|---|
+| `monitor` | The domains you watch and the results of each check |
+| `preferences` | Your saved preferences and the memory switch |
+| `strategy` | Strategy text you wrote, run timestamps and the most recent result |
+
+Storage is opt-in. Memory is off by default and must be enabled through `preferences` before `monitor` or `strategy` will store data. Stored data is encrypted at rest in isolated per-user directories, persists across MCP clients under the same account, and can be deleted with `preferences` `action: delete`.
 
 Full details: [Privacy Policy](https://domainkits.com/privacy) | [Terms of Service](https://domainkits.com/terms)
 
----
+No tool returns domain registrant personal data. `registrar` returns ICANN-published registrar business contacts.
 
-## Links
+## Use it for
 
-- Website: [domainkits.com/mcp](https://domainkits.com/mcp)
-- Skills: [github.com/ABTdomain/domainkits-skills](https://github.com/ABTdomain/domainkits-skills)
-- API Endpoint: `https://api.domainkits.com/v1/mcp`
+<p align="center">
+<a href="https://www.youtube.com/watch?v=zHJOUzDx6eM"><img src="https://img.youtube.com/vi/zHJOUzDx6eM/maxresdefault.jpg" alt="Video: Feed your AI domain data with DomainKits MCP" width="640"></a><br>
+<a href="https://www.youtube.com/watch?v=zHJOUzDx6eM">▶ Watch on YouTube: Feed Your AI Domain Data with DomainKits MCP</a>
+</p>
+
+### [Newly registered domains](https://github.com/ABTdomain/newly-registered-domains)
+
+<p align="center">
+<a href="https://www.youtube.com/watch?v=_9kJQAIkxlI"><img src="https://img.youtube.com/vi/_9kJQAIkxlI/maxresdefault.jpg" alt="Video: How to investigate newly registered domains with AI using the DomainKits MCP server" width="640"></a><br>
+<a href="https://www.youtube.com/watch?v=_9kJQAIkxlI">▶ Watch on YouTube: How to Investigate Newly Registered Domains With AI</a>
+</p>
+
+### [Expired domains](https://github.com/ABTdomain/expired-domains)
+
+<p align="center">
+<a href="https://www.youtube.com/watch?v=aOL1TiX0SuU"><img src="https://img.youtube.com/vi/aOL1TiX0SuU/maxresdefault.jpg" alt="Video: Find a great .com before it drops with the DomainKits MCP server" width="640"></a><br>
+<a href="https://www.youtube.com/watch?v=aOL1TiX0SuU">▶ Watch on YouTube: Find a Great .com Before It Drops</a>
+</p>
+
+## Related
+
+- [ABTdomain/domainkits-mcp-js](https://github.com/ABTdomain/domainkits-mcp-js): the same server as a stdio package, run with npx
+- [ABTdomain/domainkits-skills](https://github.com/ABTdomain/domainkits-skills): agent skills that run on DomainKits MCP
+- [ABTdomain/domainkits-cli](https://github.com/ABTdomain/domainkits-cli): command-line client for the DomainKits domain data API
+- [ABTdomain/domainkits-sdk-py](https://github.com/ABTdomain/domainkits-sdk-py): Python client for the DomainKits domain data API
+
+## Resources
+
+- [DomainKits MCP](https://domainkits.com/mcp)
 - Support: info@domainkits.com
-- Privacy Policy: [domainkits.com/privacy](https://domainkits.com/privacy)
-- Terms: [domainkits.com/terms](https://domainkits.com/terms)
-
-## Video
-
-[![Feed Your AI Domain Data with DomainKits MCP](https://img.youtube.com/vi/zHJOUzDx6eM/maxresdefault.jpg)](https://www.youtube.com/watch?v=zHJOUzDx6eM)
+- [About DomainKits and ABTdomain](https://domainkits.com/about)
+- [Model Context Protocol](https://modelcontextprotocol.io/)
+- [Privacy Policy](https://domainkits.com/privacy)
+- [Terms of Service](https://domainkits.com/terms)
 
 ## License
 
