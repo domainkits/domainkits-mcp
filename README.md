@@ -14,6 +14,7 @@ Hosted MCP server for domain data. It connects Claude, ChatGPT, Gemini, Cursor a
 It gives your most advanced AI better domain data, so it can research domains in depth. Your AI can analyze one domain, or a group of domains, from several technical angles:
 
 - **Lifecycle**: [newly registered domains](https://github.com/ABTdomain/newly-registered-domains), [expired domains](https://github.com/ABTdomain/expired-domains), and deleted, aged, active and for-sale domains
+- **New websites**: [sites that recently went live](https://domainkits.com/sites/new) on newly registered domains, with platform, payment and category
 - **Registration**: WHOIS data, the registrar, and what each EPP status code means
 - **DNS and hosting**: DNS records, the network behind an IP, and other domains on the same nameserver
 - **Footprint**: the same name across TLDs, and typosquat variants around a brand
@@ -29,6 +30,7 @@ It gives your most advanced AI better domain data, so it can research domains in
 | Tool | What it does |
 |---|---|
 | `nrds` | Search newly registered domains, or browse one TLD |
+| `new_website_list` | Find websites that recently went live on newly registered domains, by description or by filters |
 | `expired` | Search domains in the deletion cycle: expired, in redemption, or pending delete |
 | `deleted` | Search dropped domains, as of the latest data update (confirm availability before registering) |
 | `aged` | Search registered domains with a long history |

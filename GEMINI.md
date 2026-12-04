@@ -10,6 +10,7 @@ MCP is the **data layer**. For domain industry workflows (naming consultation, b
 | Tool | Description |
 |------|-------------|
 | `nrds` | Newly registered domains by keyword, or browse a gTLD |
+| `new_website_list` | Websites that recently went live on newly registered domains, by description or by filters |
 | `aged` | Established domains with registration history by keyword, or browse a gTLD |
 | `expired` | Domains entering the deletion cycle by keyword, or browse a gTLD |
 | `deleted` | Just-dropped domains available for standard registration |
