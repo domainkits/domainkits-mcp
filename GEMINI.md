@@ -9,13 +9,13 @@ MCP is the **data layer**. For domain industry workflows (naming consultation, b
 ### Search
 | Tool | Description |
 |------|-------------|
-| `nrds` | Newly registered domains by keyword, or browse a gTLD |
+| `nrds` | Newly registered domains by keyword, or browse a TLD, ccTLDs included |
 | `new_website_list` | Websites that recently went live on newly registered domains, by description or by filters |
 | `aged` | Established domains with registration history by keyword, or browse a gTLD |
 | `expired` | Domains entering the deletion cycle by keyword, or browse a gTLD |
 | `deleted` | Just-dropped domains available for standard registration |
 | `active` | Live registered domains |
-| `market` | Domains carrying marketplace listing data by keyword, or browse a gTLD |
+| `market` | Domains carrying marketplace listing data by keyword, or browse a TLD, ccTLDs included |
 | `ns_reverse` | Reverse lookup by nameserver |
 | `unregistered_short_domains` | Unregistered short domains (3-4 letter, pattern-based) |
 | `domain_changes` | Registration and status changes to premium .com names over the last 7 days |
