@@ -19,7 +19,7 @@
     {
       "registryType": "npm",
       "identifier": "@domainkits/mcp",
-      "version": "2.1.3",
+      "version": "2.1.5",
       "transport": {
         "type": "stdio"
       },
