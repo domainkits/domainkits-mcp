@@ -2,7 +2,6 @@
 [![Install in Cursor](https://img.shields.io/badge/Cursor-Install_Server-000000?style=flat-square&logo=cursor&logoColor=white)](https://cursor.com/en/install-mcp?name=domainkits&config=eyJ1cmwiOiJodHRwczovL2FwaS5kb21haW5raXRzLmNvbS92MS9tY3AifQ==)
 [![Claude Directory](https://img.shields.io/badge/Claude-Directory-D97757?style=flat-square&logo=claude&logoColor=white)](https://claude.ai/directory/domainkits)
 [![ChatGPT Plugin](https://img.shields.io/badge/ChatGPT-Plugin-10A37F?style=flat-square)](https://chatgpt.com/plugins/plugin_asdk_app_6abd06fde70c819187c8c5a0c73576db)
-[![GitHub Plugin](https://img.shields.io/badge/GitHub-Plugin-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/ABTdomain/domainkits-plugins)
 [![npm](https://img.shields.io/npm/v/@domainkits/mcp?style=flat-square&logo=npm)](https://www.npmjs.com/package/@domainkits/mcp)
 
 # DomainKits MCP
@@ -13,7 +12,7 @@ Hosted MCP server for domain data. It connects Claude, ChatGPT, Gemini, Cursor a
 
 It gives your most advanced AI better domain data, so it can research domains in depth. Your AI can analyze one domain, or a group of domains, from several technical angles:
 
-- **Lifecycle**: [newly registered domains](https://github.com/ABTdomain/newly-registered-domains), [expired domains](https://github.com/ABTdomain/expired-domains), and deleted, aged, active and for-sale domains
+- **Lifecycle**: [newly registered domains](https://domainkits.com/search/nrds), [expired domains](https://domainkits.com/search/expired), and deleted, aged, active and for-sale domains
 - **New websites**: [sites that recently went live](https://domainkits.com/sites/new) on newly registered domains, with platform, payment and category
 - **Registration**: WHOIS data, the registrar, and what each EPP status code means
 - **DNS and hosting**: DNS records, the network behind an IP, and other domains on the same nameserver
@@ -96,14 +95,14 @@ No tool returns domain registrant personal data. `registrar` returns ICANN-publi
 <a href="https://www.youtube.com/watch?v=zHJOUzDx6eM">▶ Watch on YouTube: Feed Your AI Domain Data with DomainKits MCP</a>
 </p>
 
-### [Newly registered domains](https://github.com/ABTdomain/newly-registered-domains)
+### [Newly registered domains](https://domainkits.com/search/nrds)
 
 <p align="center">
 <a href="https://www.youtube.com/watch?v=_9kJQAIkxlI"><img src="https://img.youtube.com/vi/_9kJQAIkxlI/maxresdefault.jpg" alt="Video: How to investigate newly registered domains with AI using the DomainKits MCP server" width="640"></a><br>
 <a href="https://www.youtube.com/watch?v=_9kJQAIkxlI">▶ Watch on YouTube: How to Investigate Newly Registered Domains With AI</a>
 </p>
 
-### [Expired domains](https://github.com/ABTdomain/expired-domains)
+### [Expired domains](https://domainkits.com/search/expired)
 
 <p align="center">
 <a href="https://www.youtube.com/watch?v=aOL1TiX0SuU"><img src="https://img.youtube.com/vi/aOL1TiX0SuU/maxresdefault.jpg" alt="Video: Find a great .com before it drops with the DomainKits MCP server" width="640"></a><br>
@@ -112,10 +111,9 @@ No tool returns domain registrant personal data. `registrar` returns ICANN-publi
 
 ## Related
 
-- [ABTdomain/domainkits-mcp-js](https://github.com/ABTdomain/domainkits-mcp-js): the same server as a stdio package, run with npx
-- [ABTdomain/domainkits-skills](https://github.com/ABTdomain/domainkits-skills): agent skills that run on DomainKits MCP
-- [ABTdomain/domainkits-cli](https://github.com/ABTdomain/domainkits-cli): command-line client for the DomainKits domain data API
-- [ABTdomain/domainkits-sdk-py](https://github.com/ABTdomain/domainkits-sdk-py): Python client for the DomainKits domain data API
+- [@domainkits/mcp](https://www.npmjs.com/package/@domainkits/mcp): the same server as a stdio package, run with npx
+- [DomainKits Skills](https://domainkits.com/skills): agent skills that run on DomainKits MCP
+- [DomainKits API](https://domainkits.com/dev): domain data API, with Python and TypeScript clients
 
 ## Resources
 
